@@ -4,7 +4,7 @@
 int main() {
 	HANDLE hFile = CreateFileW(L"\\\\.\\pipe\\MyPipe", GENERIC_READ | GENERIC_WRITE, 0, NULL, OPEN_EXISTING, 0, NULL);
 
-	if (hFile == L"\\\\.\\pipe\\MyPipe") {
+	if (hFile == INVALID_HANDLE_VALUE") {
 		std::cerr << "Unable to obtain Handle to pipe: " << GetLastError();
 		return 1;
 	}
