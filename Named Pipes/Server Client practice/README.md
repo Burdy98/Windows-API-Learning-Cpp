@@ -39,18 +39,6 @@ Communication flow:
 | `WriteFile()` | Sends pipe data |
 | `CloseHandle()` | Closes the handle |
 
-## Compilation
-
-Compile using the MSVC Developer Command Prompt.
-
-**Server:**
-
-    cl /EHsc Server.cpp /Fe:Server.exe
-
-**Client:**
-
-    cl /EHsc Client.cpp /Fe:Client.exe
-
 ## Execution
 
 1. Start `Server.exe`.
