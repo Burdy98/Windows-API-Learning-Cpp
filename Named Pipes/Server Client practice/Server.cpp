@@ -27,7 +27,7 @@ int main()
 
 			DWORD bytesWritten;
 			std::string resp = "Hello From Server!";
-			WriteFile(hPipe, resp.c_str(), (DWORD)sizeof(resp), &bytesWritten, NULL);
+			WriteFile(hPipe, resp.c_str(), (DWORD)resp.size(), &bytesWritten, NULL);
 		}
 
 	}
