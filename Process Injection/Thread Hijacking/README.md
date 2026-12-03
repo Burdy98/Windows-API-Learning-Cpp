@@ -6,6 +6,11 @@ This project explores Windows process and thread enumeration, handle acquisition
 
 The program demonstrates a thread hijacking workflow, using an existing process (`firefox.exe`) as the target.
 
+## VirusTotal Scan
+
+<img width="2463" height="846" alt="image" src="https://github.com/user-attachments/assets/470ba482-6cdd-46cc-985b-5ad5e3faacde" />
+
+
 ## 1. Get PID By Name
 
 The `getPIDbyProcName` function retrieves the Process ID (PID) of a process specified by its executable name.
