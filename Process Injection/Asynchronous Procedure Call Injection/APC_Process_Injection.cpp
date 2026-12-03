@@ -65,9 +65,7 @@ int main()
         std::cerr << "CryptSetKeyParam(KP_IV) failed: " << GetLastError() << "\n";
         return 1;
     }
-    // ────────────────────────────────────────────────
-    //                DECRYPTION
-    // ────────────────────────────────────────────────
+
     DWORD dataLen = (DWORD)buffer.size();
     DWORD bufLen = dataLen;
 
