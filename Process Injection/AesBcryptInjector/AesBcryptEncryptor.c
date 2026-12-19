@@ -44,7 +44,13 @@ int main() {
 	NTSTATUS status;
 	BCRYPT_ALG_HANDLE hAlgHandle = NULL;
 	BCRYPT_KEY_HANDLE hKeyHandle = NULL;
-
+	
+	// Create a copy of IV
+    BYTE tempIv[16] = { 0 };
+	for (size_t i = 0; i < szIv; i++){
+		tempIv[i] = iv[i];
+	}
+	
 	// Open Handle to Alg Provider
 	status = BCryptOpenAlgorithmProvider(&hAlgHandle, BCRYPT_AES_ALGORITHM, NULL, 0);
 	if (!BCRYPT_SUCCESS(status)) {
@@ -86,7 +92,7 @@ int main() {
 
 	// Get the length of the Cipher text ouput
 	ULONG cbCipherSize = 0;
-	status = BCryptEncrypt(hKeyHandle, buf, sizeof(buf), NULL, iv, sizeof(iv), NULL, 0, &cbCipherSize, BCRYPT_BLOCK_PADDING);
+	status = BCryptEncrypt(hKeyHandle, buf, sizeof(buf), NULL, tempIv, sizeof(iv), NULL, 0, &cbCipherSize, BCRYPT_BLOCK_PADDING);
 	if (!BCRYPT_SUCCESS(status)) {
 		printf("[!] Failed obtaining CipherSize, 0x%08X", status);
 		HeapFree(GetProcessHeap(), 0, AllocMem);
