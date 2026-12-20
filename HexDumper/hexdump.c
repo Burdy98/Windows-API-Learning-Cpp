@@ -108,7 +108,14 @@ BOOL ParseFile(IN PCHAR pFilePath, OUT PBYTE* pFileBuffer, OUT PSIZE_T szFileSiz
     return bResult;
 }
 
-int main() {
+int main(int argc, char* argv[]) {
+    
+    // Param check
+    if (argc < 2) {
+        printf("[!] Usage: %s <File-Path>", argv[0]);
+        return -1;
+    }
+    
     // Vars for parsed file
     PBYTE fileBuf = NULL;
     SIZE_T fileSize = 0;
@@ -118,7 +125,7 @@ int main() {
     SIZE_T newSize = 0;
     
     // Parse file into vars
-    if (!ParseFile("C:\\Users\\MALDEV01\\source\\repos\\HexDump\\x64\\debug\\test.txt", &fileBuf, &fileSize)) {
+    if (!ParseFile(argv[1], &fileBuf, &fileSize)) {
         return 0;
     }
 
