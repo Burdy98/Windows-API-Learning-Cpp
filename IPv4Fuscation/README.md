@@ -22,6 +22,10 @@ This is a very basic shellcode runner to prove concept that the ip address array
 This implements the use of `VirtualAlloc`, `VirtualProtect`, `memcpy` and `CreateThread` along with the `Deobfuscation` function to allocate memory, 
 move the payload into that address space and then execute it.
 
+## Editions to add
+
+`MACFuscator` and `IPv6Fuscator`, The idea is completely the same and if anything its actually easier because there is no data conversion as IPv6 and MAC addresses are already represented in hex.
+
 ## Disclaimer
 > ⚠️ **For educational and authorized testing only.** Use solely on systems you
 > own or have explicit permission to test. The author is not responsible for any
